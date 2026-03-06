@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Quốc Tế Phụ Nữ 8/3! 🌸</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ffafcc; --lavender: #cdb4db; --peach: #ffcad4; --mint: #b9fbc0;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fffafb;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        .font-playful { font-family: 'Pacifico', cursive; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 3px solid white;
+            border-radius: 30px;
+            box-shadow: 0 10px 20px rgba(255, 175, 204, 0.2);
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        .compliment-box {
+            min-height: 80px;
+            transition: all 0.3s ease;
+        }
+        .sticky-note {
+            transform: rotate(-2deg);
+            transition: transform 0.3s;
+        }
+        .sticky-note:hover { transform: rotate(0deg) scale(1.05); }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <section class="relative min-h-screen flex flex-col items-center justify-center text-center p-6 overflow-hidden">
+        <div class="absolute top-10 left-10 text-4xl floating" style="animation-delay: 0s;">🌸</div>
+        <div class="absolute top-20 right-20 text-4xl floating" style="animation-delay: 1s;">✨</div>
+        <div class="absolute bottom-20 left-1/4 text-4xl floating" style="animation-delay: 0.5s;">💖</div>
+        
+        <h1 class="font-playful text-5xl md:text-7xl text-[#ff85a1] mb-6 drop-shadow-sm">
+            Happy International Women’s Day! 🌸
+        </h1>
+        <p class="text-xl md:text-2xl max-w-2xl text-gray-500 leading-relaxed">
+            Gửi tới những "nóc nhà" quyền lực: Chúc các bạn luôn xinh đẹp, rạng rỡ và mạnh mẽ hơn cả ly cà phê sáng thứ Hai! ☕✨
+        </p>
+
+        <button onclick="celebrate()" class="mt-10 px-8 py-4 bg-[#ffafcc] hover:bg-[#ff85a1] text-white font-bold rounded-full text-xl shadow-lg transform transition hover:scale-110 active:scale-95">
+            Celebrate Women! 🎉
+        </button>
+    </section>
+
+    <section class="py-20 px-6 bg-[#f8f0fb]">
+        <div class="max-w-xl mx-auto glass-card p-10 text-center">
+            <h2 class="text-3xl font-bold text-[#b388eb] mb-6">Bạn cần một lời khen?</h2>
+            <div id="compliment-display" class="compliment-box text-2xl font-medium text-gray-700 mb-8 italic">
+                "Nhấn nút dưới đây để nhận 'vitamin' tự tin nha!"
+            </div>
+            <button onclick="getCompliment()" class="px-6 py-3 bg-[#cdb4db] text-white rounded-2xl hover:bg-[#a2d2ff] transition-colors font-bold">
+                Give me a compliment! 💖
+            </button>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 max-w-6xl mx-auto">
+        <h2 class="text-4xl font-playful text-center text-[#ffafcc] mb-12">Những người phụ nữ tuyệt vời nhất</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-card p-8 text-center hover:bg-[#ffe5ec] transition">
+                <div class="text-5xl mb-4">👩‍🍳</div>
+                <h3 class="text-2xl font-bold mb-2">Mẹ</h3>
+                <p>"Siêu anh hùng không mặc áo choàng, nhưng biết chính xác món đồ con vừa làm mất đang ở đâu."</p>
+            </div>
+            <div class="glass-card p-8 text-center hover:bg-[#e2f0cb] transition">
+                <div class="text-5xl mb-4">🤳</div>
+                <h3 class="text-2xl font-bold mb-2">Bạn Thân</h3>
+                <p>"Người luôn sẵn sàng đi trà sữa cùng bạn dù cả hai đang... giảm cân."</p>
+            </div>
+            <div class="glass-card p-8 text-center hover:bg-[#dec9e9] transition">
+                <div class="text-5xl mb-4">👧</div>
+                <h3 class="text-2xl font-bold mb-2">Chị/Em Gái</h3>
+                <p>"Vừa là đồng bọn quậy phá, vừa là người 'mượn' quần áo của bạn mà không bao giờ trả."</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-[#fff5f5] px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-8">Tường Lời Chúc Nhỏ 💌</h2>
+            <div class="flex flex-wrap justify-center gap-4" id="message-wall">
+                <div class="sticky-note bg-[#ffcad4] p-4 shadow-md w-40 h-40 flex items-center justify-center text-center">
+                    Cảm ơn vì đã luôn tỏa sáng! 🌟
+                </div>
+                <div class="sticky-note bg-[#b9fbc0] p-4 shadow-md w-40 h-40 flex items-center justify-center text-center">
+                    8/3 vui vẻ, nhận thật nhiều quà nha! 🎁
+                </div>
+                <div class="sticky-note bg-[#a2d2ff] p-4 shadow-md w-40 h-40 flex items-center justify-center text-center">
+                    Yêu thương chính mình là điều quan trọng nhất! 👗
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-10">Sự thật thú vị về Phụ nữ 💡</h2>
+            <div class="space-y-4">
+                <div class="flex items-start bg-white p-4 rounded-2xl shadow-sm border-l-8 border-[#ffafcc]">
+                    <span class="text-2xl mr-4">🔭</span>
+                    <p><strong>Margaret Hamilton:</strong> Người phụ nữ đã viết mã lập trình giúp con người hạ cánh xuống Mặt Trăng!</p>
+                </div>
+                <div class="flex items-start bg-white p-4 rounded-2xl shadow-sm border-l-8 border-[#b9fbc0]">
+                    <span class="text-2xl mr-4">🚲</span>
+                    <p><strong>Sức bền:</strong> Phụ nữ có khả năng chịu đựng đau đớn và bền bỉ hơn nam giới trong các cuộc chạy marathon siêu dài.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center bg-[#ffafcc] text-white">
+        <p class="text-xl font-playful mb-2">To all the incredible women: you make the world brighter every day. ✨</p>
+        <p class="text-sm opacity-80">© 2026 Crafted with love and sparkles.</p>
+    </footer>
+
+    <script>
+        const compliments = [
+            "Bạn mạnh mẽ hơn cả một ly cà phê đậm đặc vào sáng thứ Hai! ☕",
+            "Nụ cười của bạn có thể sạc đầy pin cho cả thế giới. ⚡",
+            "Bạn xứng đáng nhận được vô hạn đồ ăn vặt và những giấc ngủ trưa. 🍿",
+            "Trí thông minh của bạn đỉnh hơn cả Google Search. 🧠",
+            "Hôm nay trông bạn cực kỳ rạng rỡ, đúng chuẩn 'Queen' luôn! 👑",
+            "Bạn là lý do khiến thế giới này bớt nhàm chán hơn rất nhiều. 🌈"
+        ];
+
+        function getCompliment() {
+            const display = document.getElementById('compliment-display');
+            const random = compliments[Math.floor(Math.random() * compliments.length)];
+            display.style.opacity = 0;
+            setTimeout(() => {
+                display.innerText = random;
+                display.style.opacity = 1;
+            }, 200);
+        }
+
+        function celebrate() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ffafcc', '#cdb4db', '#ffcad4', '#b9fbc0']
+            });
+        }
+
+        // Easter Egg: Hidden message on long press or hover
+        console.log("Hey Queen! You found the hidden message: Have a wonderful day! 💖");
+    </script>
+</body>
+</html>
